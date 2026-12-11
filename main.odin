@@ -1,4 +1,4 @@
-package game
+package program
 
 import "core:strconv"
 import "core:strings"
@@ -61,7 +61,7 @@ main :: proc() {
             if channels > 3 do a = &img_data[idx + 3]
 
             L,  A,  B := color_srgb_to_oklab(r^, g^, b^)
-            r^, g^, b^ = color_oklab_to_srgb(brightness,  A,  B)
+            r^, g^, b^ = color_oklab_to_srgb(brightness, A, B)
         }
     }    
     
@@ -82,8 +82,8 @@ main :: proc() {
 }
 
 
-// oklab credit: Björn Ottosson
-// https://bottosson.github.io/
+// Oklab credit: Björn Ottosson: https://bottosson.github.io/
+// This was also handy: https://gist.github.com/earthbound19/e7fe15fdf8ca3ef814750a61bc75b5ce
 srgb_to_linear :: proc(v: u8) -> f32 {
 	v := f32(v) / 255
 	if v >= 0.04045 {
